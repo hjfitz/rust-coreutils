@@ -1,13 +1,15 @@
-use coreutils::stack::Stack;
+use coreutils::{queue::TwoStackQueue};
 
 fn main() {
-    let mut s = Stack::new();
+    let mut q = TwoStackQueue::new();
 
-    s.push(1);
-    s.push(2);
+    q.enqueue(1);
+    q.enqueue(2);
+    q.enqueue(3);
 
-    let val = s.pop().unwrap();
+    let _ = q.dequeue();
+    let _ = q.dequeue();
+    let val = q.dequeue();
 
-    println!("should be 2: {}", val);
-
+    println!("val: {:?}", val);
 }
